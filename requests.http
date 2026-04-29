@@ -1,0 +1,81 @@
+### Получить список всех датчиков
+GET http://localhost:8000/api/sensors/
+Content-Type: application/json
+
+###
+
+### Создать новый датчик
+POST http://localhost:8000/api/sensors/
+Content-Type: application/json
+
+{
+  "name": "ESP32",
+  "description": "Датчик на кухне за холодильником"
+}
+
+###
+
+### Получить информацию по конкретному датчику (ID=1)
+GET http://localhost:8000/api/sensors/1/
+Content-Type: application/json
+
+###
+
+### Обновить датчик (ID=1)
+PATCH http://localhost:8000/api/sensors/1/
+Content-Type: application/json
+
+{
+  "description": "Перенес датчик на балкон"
+}
+
+###
+
+### Полное обновление датчика (ID=1)
+PUT http://localhost:8000/api/sensors/1/
+Content-Type: application/json
+
+{
+  "name": "ESP32",
+  "description": "Датчик в спальне"
+}
+
+###
+
+### Добавить измерение температуры
+POST http://localhost:8000/api/measurements/
+Content-Type: application/json
+
+{
+  "sensor": 1,
+  "temperature": 22.5
+}
+
+###
+
+### Добавить измерение с изображением (через форму)
+POST http://localhost:8000/api/measurements/
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="sensor"
+
+1
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="temperature"
+
+23.5
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="image"; filename="photo.jpg"
+Content-Type: image/jpeg
+
+< ./photo.jpg
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+###
+
+### Удалить датчик (ID=1)
+DELETE http://localhost:8000/api/sensors/1/
+Content-Type: application/json
+
+###
